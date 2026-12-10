@@ -1,0 +1,15 @@
+/* 3B: one free-moving band replaces the hero's and the rows' own slashes. */
+.tb-wrap { position: relative; }
+.tb-band {
+  position: absolute; z-index: var(--layer-slash); left: 0; top: 0; width: 0; height: 0;
+  background: var(--signal); transform-origin: center; pointer-events: none; will-change: transform;
+}
+.tb-band[data-moving="hover"] { transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), width 220ms, height 220ms; }
+
+.tb .tb-hero-slash::before, .tb .tr-row::before { display: none; }
+.tb .tb-hero-slash { z-index: var(--layer-label); color: var(--text); transition: color 150ms; }
+.tb .tb-hero-slash.is-on { color: var(--on-signal); }
+.tb .tr-row { z-index: var(--layer-label); }
+
+/* Motion off (system setting or the drafts switch). */
+html[data-motion="off"] .tb-band[data-moving="hover"] { transition: none;}

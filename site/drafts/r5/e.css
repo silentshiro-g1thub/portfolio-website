@@ -1,0 +1,23 @@
+/* 5E Sun halo. */
+.e5 .ah-bg > img { filter: grayscale(1) sepia(1) saturate(1.7) hue-rotate(-10deg) brightness(0.5) contrast(1.3); object-position: 50% 20%; }
+.e5-halo { left: 50%; width: 62vh; height: 62vh; margin-left: -31vh; top: 4%; border-radius: 50%; opacity: 0.9; }
+.e5-halo > img { filter: grayscale(1) sepia(1) saturate(1.8) hue-rotate(-12deg) brightness(1.25) contrast(1.35); }
+.e5-follow { left: 30%; top: 0; width: 60vw; height: 80vh; opacity: 0.55; }
+
+.e5-name { position: absolute; z-index: var(--layer-ghost); left: var(--space-16); right: var(--space-16); top: 30%; margin: 0; display: flex; justify-content: space-between; font-size: 11vw; line-height: 1; text-transform: uppercase; color: #f6e7c4; text-shadow: 0 0 40px rgba(255, 196, 90, 0.45); pointer-events: none; }
+.e5-w { display: block; }
+.e5-fig { left: 50%; width: 56vh; margin-left: -28vh; top: 12%; height: 104vh; }
+.e5-spark { position: absolute; z-index: var(--layer-label); left: 50%; translate: -50% 0; top: 4.5%; display: flex; gap: 6px; color: #f6e7c4; }
+.e5-note { top: 54%; width: 220px; }
+.e5-note--l { left: var(--space-16); }
+.e5-note--r { right: var(--space-16); text-align: right; }
+.e5-slash { left: var(--space-16); top: 72%; width: 30%; }
+
+@media (max-width: 900px) {
+  .e5-halo { width: 90vw; height: 90vw; margin-left: -45vw; top: 140px; }
+  .e5-follow { display: none; }
+  .e5-name { position: relative; left: auto; right: auto; top: auto; margin: var(--space-8) 20px 0; font-size: 16vw; }
+  .ah .e5-fig { width: 100%; height: 460px; margin-top: -40px; }
+  .e5-spark { display: none; }
+  .ah .e5-note--r { text-align: left; }
+}

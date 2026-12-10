@@ -1,0 +1,94 @@
+/* Round 4+ mood: black ground, bone type, blood red, ember gold. Remaps the system's tokens. */
+.mood {
+  --ground: #080607; --panel: #16110f; --block: #4a070b; --ghost: #1c1514;
+  --text: #ece4d6; --text-muted: #a39689; --line: #7a6c63;
+  --signal: #c0131d; --on-signal: #ece4d6; --focus: #ece4d6;
+  --m-blood: #e3141d; --m-crimson: #4a070b; --m-ember: #f08a2c; --m-gold: #d9b46a;
+  --m-paper: #e6dfd2; --m-ink: #0d0b0b; --m-mist: #4b5552;
+  --font-script: "Pinyon Script", cursive;
+  position: relative;
+}
+.mood-paper {
+  --ground: #e6dfd2; --panel: #d8cfbf; --ghost: #d3c9b8;
+  --text: #0d0b0b; --text-muted: #5a514b; --line: #5a514b;
+  --signal: #8e0b12; --on-signal: #ece4d6; --focus: #0d0b0b;
+  background: var(--ground); color: var(--text);
+}
+body:has(.mood) { background: #080607; }
+
+/* Parallax: scroll (--sy) and pointer (--mx, --my) offsets compose here. */
+.mood [data-speed], .mood [data-depth] { translate: var(--mx, 0px) calc(var(--sy, 0px) + var(--my, 0px)); will-change: translate; }
+
+/* Printed texture: a crumpled-paper photograph, softly blended over everything. */
+.m-grain { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0.22; mix-blend-mode: soft-light;
+  background: url("/img/r4/paper-white.webp") center / cover; }
+
+/* Photographs: fill their box, never stretch. */
+.m-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-cut { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+
+/* Type voices of the references. */
+.m-cond { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; line-height: 0.8; letter-spacing: -0.01em; margin: 0; }
+.m-didone { font-family: var(--font-serif); font-weight: 400; font-style: normal; margin: 0; }
+.m-script { font-family: var(--font-script); font-weight: 400; text-transform: none; letter-spacing: 0; margin: 0; }
+.m-caps { font-family: var(--font-serif); font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; }
+.m-small { font-size: 12px; line-height: 17px; }
+
+/* Credit rule. */
+.m-credit { display: flex; align-items: center; gap: var(--space-4); font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text); }
+.m-credit-item { display: flex; align-items: center; gap: var(--space-4); flex: 0 0 auto; }
+.m-credit-item:not(:first-child) { flex: 1 1 auto; justify-content: flex-end; }
+.m-credit-line { flex: 1 1 auto; height: 1px; background: var(--line); min-width: 40px; }
+
+/* Poster thumbnail: a project photograph with its number and title. */
+.m-thumb { position: relative; width: 100%; height: 100%; overflow: hidden; background: #080607; outline: 1px solid var(--line); }
+.m-thumb-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) contrast(1.1); }
+.m-thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,6,7,0) 45%, rgba(8,6,7,0.92) 100%); }
+.m-thumb-num { position: absolute; z-index: 1; left: 8%; top: 5%; font-family: var(--font-display); font-weight: 900; font-size: 44px; color: var(--m-blood); line-height: 1; }
+.m-thumb-title { position: absolute; z-index: 1; left: 8%; right: 8%; bottom: 6%; font-family: var(--font-display); font-weight: 900; font-size: 30px; line-height: 0.9; text-transform: uppercase; color: var(--text); }
+
+/* Lower page. */
+.m-work { position: relative; padding: var(--space-24) var(--space-16); }
+.mood .pf-row__title { font-size: 48px; }
+.m-about { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 2fr); gap: var(--space-12); align-items: start; padding: var(--space-24) var(--space-16); border-top: 1px solid var(--line); }
+.m-about-spark { position: absolute; left: var(--space-16); top: var(--space-8); display: flex; gap: 6px; color: var(--text); }
+.m-statement { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: clamp(40px, 4.6vw, 72px); line-height: 1.02; max-width: 14em; }
+.m-cols p { margin: 0 0 var(--space-4); font-family: var(--font-serif); font-size: 17px; line-height: 28px; text-align: justify; hyphens: auto; }
+.m-spec dd a { color: inherit; }
+.m-contact { padding: var(--space-16) var(--space-16) var(--space-24); border-top: 1px solid var(--line); }
+.m-contact-q { margin: 0; font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 24px; }
+.m-mail { display: inline-block; margin-top: var(--space-6); font-family: var(--font-display); font-weight: 900; font-size: clamp(48px, 9vw, 140px); line-height: 0.9; text-transform: uppercase; text-decoration: none; overflow-wrap: anywhere; color: var(--text); }
+.m-mail:hover { color: var(--m-blood); }
+.m-foot { padding: var(--space-6) var(--space-16) var(--space-8); }
+
+@media (max-width: 900px) {
+  .m-work { padding: var(--space-12) 20px; }
+  .mood .pf-row__title { font-size: 28px; }
+  .m-about { grid-template-columns: 1fr; gap: var(--space-6); padding: var(--space-16) 20px var(--space-12); }
+  .m-about-spark { left: 20px; top: var(--space-6); }
+  .m-contact { padding: var(--space-12) 20px; }
+  .m-mail { font-size: 12vw; }
+  .m-foot { padding: var(--space-6) 20px; }
+  .m-credit { font-size: 11px; gap: var(--space-2); }
+  .m-credit-item { gap: var(--space-2); }
+}
+
+/* ---------- Aura treatment ---------- */
+/* Per-draft tint for photographs: set --aura-tint to a filter chain on the page root. */
+.a-glow { position: relative; }
+.a-glow > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.a-glow-base { filter: var(--aura-tint, none) contrast(1.25); }
+.a-glow-bloom { filter: var(--aura-tint, none) blur(20px) brightness(1.5) contrast(1.1); mix-blend-mode: screen; opacity: 0.55; }
+.a-light { position: absolute; pointer-events: none; mix-blend-mode: screen; overflow: hidden; }
+.a-light > img { width: 100%; height: 100%; object-fit: cover; display: block; filter: var(--aura-light-tint, none); }
+/* The halo: a thin ring of light. */
+.a-halo { position: absolute; border-radius: 50%; border: 2px solid rgba(255, 252, 240, 0.95);
+  box-shadow: 0 0 18px 4px rgba(255, 250, 230, 0.75), 0 0 60px 14px rgba(255, 245, 220, 0.35), inset 0 0 14px 2px rgba(255, 250, 230, 0.6); }
+/* Aura thumbnails take the draft's tint. */
+.m-thumb-photo { filter: var(--aura-tint, saturate(0.85)) contrast(1.15); }
+/* Light photos fade out at their edges so no rectangle ever shows. */
+.a-light { -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); }
+.a4a-dust, .a4c-dust, .a4c-gold, .a4d-dust, .a4e-pillar, .a4b-beam { -webkit-mask-image: none; mask-image: none; }
+.m-contact-alt { margin: var(--space-6) 0 0; font-family: var(--font-serif); font-style: italic; font-size: 20px; }
+.m-contact-alt a { color: inherit; text-decoration-color: var(--signal); text-underline-offset: 4px; }
+.m-contact-alt a:hover { color: var(--signal); }

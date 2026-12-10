@@ -1,0 +1,26 @@
+/* 5B Daylight. */
+.b5 .ah-bg > img { filter: grayscale(1) sepia(0.75) saturate(1.1) hue-rotate(-6deg) brightness(1.55) contrast(0.82); object-position: 50% 35%; }
+.b5-sun { right: -6%; top: -20%; width: 70vw; height: 90vh; opacity: 0.8; }
+.b5-sun > img { filter: saturate(1.2) brightness(1.2); }
+.b5-vignette { background: radial-gradient(80% 75% at 50% 45%, rgba(239,227,200,0) 45%, rgba(239,227,200,0.85) 100%); }
+.b5 .a-glow-bloom { opacity: 0.35; }
+.b5 .ah-note, .b5 .ah-cap { color: var(--text); text-shadow: 0 1px 10px rgba(239,227,200,0.9); }
+
+.b5-name {
+  position: absolute; z-index: var(--layer-ghost); left: 0; right: 0; top: 7%; margin: 0; text-align: center; white-space: nowrap;
+  font-size: 15vw; line-height: 0.9; letter-spacing: 0.01em; text-transform: uppercase; color: var(--signal);
+  transform: scaleY(1.5); transform-origin: top center;
+}
+.b5-fig { left: 50%; width: 100vh; margin-left: -34vh; bottom: -6%; height: 76vh; }
+.b5-sub { position: absolute; z-index: var(--layer-label); left: var(--space-16); top: 52%; margin: 0; font-style: italic; font-size: 30px; line-height: 1.05; color: var(--text); }
+.b5-note { right: var(--space-16); top: 48%; width: 240px; }
+.b5-spark { position: absolute; z-index: var(--layer-label); right: var(--space-16); top: 44%; display: flex; gap: 6px; color: var(--signal); }
+.b5-slash { left: var(--space-16); top: 70%; width: 30%; }
+
+@media (max-width: 900px) {
+  .b5-sun { width: 100vw; height: 60vh; }
+  .b5-name { position: relative; top: auto; margin-top: var(--space-8); font-size: 19vw; white-space: normal; transform: scaleY(1.3); }
+  .ah .b5-fig { width: 100%; height: 300px; margin-top: var(--space-4); }
+  .b5-sub { position: relative; left: auto; top: auto; margin: var(--space-6) 20px 0; font-size: 26px; }
+  .b5-spark { display: none; }
+}

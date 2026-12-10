@@ -1,0 +1,28 @@
+/* The hero's entrance, played as the loader exits. Transform and opacity only. */
+.r6 .r6-name { display: inline-block; }
+.r6 .r6-name, .r6 .b5-fig > img, .r6 .b5-sub, .r6 .b5-note, .r6 .b5-spark, .r6 .ah-top, .r6 .ah-rule, .r6 .b5-sun {
+  transition: opacity 900ms ease var(--d, 0ms), transform 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.r6 .r6-name { --d: 80ms; }
+.r6 .b5-fig > img { --d: 220ms; }
+.r6 .b5-sun { --d: 0ms; }
+.r6 .b5-sub, .r6 .b5-note, .r6 .b5-spark { --d: 520ms; }
+.r6 .ah-top, .r6 .ah-rule { --d: 700ms; }
+
+.r6:not(.r6-ready) .r6-name { opacity: 0; transform: translateY(18%); }
+.r6:not(.r6-ready) .b5-fig > img { opacity: 0; transform: translateY(10vh) scale(0.97); }
+.r6:not(.r6-ready) .b5-sun { opacity: 0; }
+.r6:not(.r6-ready) .b5-sub, .r6:not(.r6-ready) .b5-note, .r6:not(.r6-ready) .b5-spark,
+.r6:not(.r6-ready) .ah-top, .r6:not(.r6-ready) .ah-rule { opacity: 0; transform: translateY(14px); }
+/* The slash waits too, then draws in once the page is revealed. */
+.r6:not(.r6-ready) .ah .r2-slash::before { transform: skewX(var(--slash-skew)) scaleX(0); }
+.r6:not(.r6-ready) .ah .r2-slash { color: transparent; }
+
+/* With the name loader, the name is already in place: no entrance for it. */
+.r6--name .r6-name { transition: none; }
+.r6--name:not(.r6-ready) .r6-name { opacity: 1; transform: none; }
+
+/* Motion off: everything simply appears. */
+html[data-motion="off"] .r6 * { transition: none !important; }
+html[data-motion="off"] .r6:not(.r6-ready) .r6-name,
+html[data-motion="off"] .r6:not(.r6-ready) .b5-fig > img { opacity: 1; transform: none; }

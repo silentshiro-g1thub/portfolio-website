@@ -1,0 +1,29 @@
+/* 4C Icarus: gold aura. The slash keeps the system's red, deepened, with bone text. */
+.a4c {
+  --aura-tint: grayscale(1) sepia(1) saturate(1.5) hue-rotate(-8deg) brightness(1.05);
+  --ground: #0a0603;
+}
+.a4c .ah { background: #0a0603; }
+.a4c .ah-bg > img { filter: grayscale(1) sepia(1) saturate(1.8) hue-rotate(-10deg) brightness(0.62) contrast(1.3); object-position: 50% 20%; }
+.a4c-gold { inset: 0; opacity: 0.7; }
+.a4c-gold > img { filter: saturate(1.3) brightness(1.1); }
+.a4c-dust { inset: -20% 0; opacity: 0.5; z-index: var(--layer-label); }
+.a4c-dust > img { filter: sepia(1) saturate(1.5) hue-rotate(-12deg); }
+
+.a4c-name {
+  position: absolute; z-index: var(--layer-ghost); left: 0; right: 0; top: 7%; text-align: center; white-space: nowrap;
+  font-size: 15vw; line-height: 0.95; letter-spacing: 0.02em; text-transform: uppercase; color: #f6e7c4;
+  transform: scaleY(1.35); transform-origin: top center; text-shadow: 0 0 45px rgba(255, 196, 90, 0.5);
+}
+.a4c-fig { left: 50%; width: 56vh; margin-left: -28vh; top: 15%; height: 102vh; }
+
+.a4c-title-sm { position: absolute; z-index: var(--layer-label); left: var(--space-16); top: 50%; margin: 0; font-style: italic; font-size: 26px; line-height: 1.1; color: #f6e7c4; max-width: 9em; text-shadow: 0 1px 12px rgba(0,0,0,0.8); }
+.a4c-note { right: var(--space-16); top: 50%; width: 250px; }
+.a4c-vert { right: 34px; top: 50%; translate: 0 -50%; transform: none; }
+.a4c-slash { left: var(--space-16); top: 70%; width: 32%; }
+
+@media (max-width: 900px) {
+  .a4c-name { position: relative; top: auto; margin-top: var(--space-8); font-size: 17vw; white-space: normal; line-height: 0.95; transform: scaleY(1.2); }
+  .ah .a4c-fig { width: 100%; height: 460px; margin-top: -30px; }
+  .a4c-title-sm { position: relative; left: auto; top: auto; margin: var(--space-6) 20px 0; }
+}

@@ -1,0 +1,9 @@
+.r2b .r2-name {
+  z-index: var(--layer-panel); top: 15%; right: auto; white-space: nowrap;
+  font-size: 17.5vw; line-height: 0.82; color: var(--text); -webkit-text-stroke: 0;
+}
+.r2b .r2-halo { z-index: var(--layer-ghost); top: 10%; }
+
+@media (max-width: 900px) {
+  .r2b .r2-name { white-space: normal; font-size: 26vw; }
+}

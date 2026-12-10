@@ -1,0 +1,52 @@
+/* 4E Angel: pure black and white. The slash is white with ink text; the case-study flood is white. */
+.a4e {
+  --aura-tint: grayscale(1) contrast(1.2) brightness(1.12);
+  --signal: #f4f1ea; --on-signal: var(--m-ink); --ground: #030303;
+}
+.a4e .ah { background: #030303; }
+.a4e-pillar { left: 50%; width: 46vw; margin-left: -23vw; top: -8%; height: 116%; opacity: 0.9;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%); }
+.a4e-pillar > img { filter: grayscale(1) brightness(1.25) contrast(1.25); object-position: 50% 35%; }
+.a4e-sunhalo { left: 50%; width: 40vh; margin-left: -20vh; top: 2%; height: 40vh; opacity: 0.35; border-radius: 50%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); }
+.a4e-sunhalo > img { filter: grayscale(1) contrast(1.4); }
+.a4e-clouds { position: absolute; left: -5%; right: -5%; bottom: -14%; height: 44%; z-index: 4; mix-blend-mode: screen; opacity: 0.85; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%); mask-image: linear-gradient(180deg, transparent 0%, #000 45%); }
+.a4e-clouds > img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.85) contrast(1.3); }
+
+.a4e-top-mid { display: flex; align-items: center; gap: var(--space-3); color: var(--text); }
+.a4e-top-mid > span { display: flex; gap: 3px; }
+.a4e-name {
+  position: absolute; z-index: var(--layer-ghost); left: 0; right: 0; top: 11%; margin: 0; text-align: center; white-space: nowrap;
+  font-size: 9.5vw; line-height: 1; letter-spacing: 0.32em; text-indent: 0.32em; text-transform: uppercase; color: #f4f1ea;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.35);
+}
+.a4e-halo { z-index: var(--layer-subject); left: 50%; width: 13vh; height: 3.6vh; margin-left: calc(8px - 6.5vh); top: 23%; transform: rotate(-14deg); }
+.a4e-fig { left: 50%; width: 74vh; margin-left: -37vh; top: 13%; height: 108vh; }
+.a4e-feather { width: 280px; height: 190px; left: 8%; top: 18%; transform: rotate(-24deg); opacity: 0.5; }
+.a4e-feather > img { filter: grayscale(1) brightness(1.1); }
+
+.a4e-col { top: 47%; width: 240px; font-size: 12px; line-height: 17px; }
+.a4e-col--l { left: var(--space-16); }
+.a4e-col--r { right: var(--space-16); }
+.a4e-vert { left: 34px; top: 50%; translate: 0 -50%; }
+.a4e-slash { left: var(--space-16); top: 72%; width: 30%; z-index: 5; }
+.a4e .ah-rule { z-index: 6; }
+
+/* The case-study flood is white in this draft; the sheet stays black. */
+.a4e .te-flood { background: #f4f1ea; }
+.te-sheet.m4e-case { position: fixed; background: var(--ground); }
+.m4e-case-title { font-size: clamp(64px, 8vw, 128px); margin: var(--space-3) 0 var(--space-8); }
+.m4e-case-img { position: relative; min-height: 560px; }
+
+@media (max-width: 900px) {
+  .a4e-pillar { width: 100vw; margin-left: -50vw; height: 900px; }
+  .a4e-sunhalo { display: none; }
+  .a4e-clouds { position: absolute; height: 300px; bottom: 120px; }
+  .a4e-top-mid { display: none; }
+  .a4e-name { position: relative; top: auto; margin-top: var(--space-8); font-size: 11vw; letter-spacing: 0.2em; text-indent: 0.2em; white-space: normal; }
+  .a4e-halo { display: none; }
+  .ah .a4e-fig { width: 100%; height: 470px; margin-top: 0; }
+  .a4e-feather { display: none; }
+  .m4e-case-img { min-height: 380px; }
+}

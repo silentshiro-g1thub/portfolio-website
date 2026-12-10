@@ -1,0 +1,15 @@
+.td-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-12); align-items: start; }
+.td-stage { position: sticky; top: 8vh; height: 80vh; min-height: 520px; overflow: hidden; }
+.td-tex { inset: 0; }
+.td-halo { width: 84%; left: 8%; top: 4%; }
+.td-subject { position: absolute; z-index: var(--layer-subject); left: 30%; width: 40%; top: 8%; height: 60%; animation: td-in 240ms ease-out; }
+.td-facts { position: absolute; z-index: var(--layer-label); left: 0; right: 0; bottom: 0; padding-top: var(--space-4); border-top: var(--stroke-hairline) solid var(--line); background: var(--ground); }
+.td-summary { margin: 0 0 var(--space-4); max-width: 44ch; font-size: 15px; line-height: 23px; }
+@keyframes td-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+
+@media (max-width: 900px) {
+  .td-grid { grid-template-columns: 1fr; }
+  .td-stage { display: none; }
+}
+/* Motion off (system setting or the drafts switch). */
+html[data-motion="off"] .td-subject { animation: none;}

@@ -1,0 +1,16 @@
+.r2c .r2-name {
+  z-index: var(--layer-panel); display: flex; justify-content: space-between; top: 20%;
+  font-size: 19vw; line-height: 0.82; color: var(--text); -webkit-text-stroke: 0;
+}
+.r2c .r2-halo { z-index: var(--layer-ghost); width: 36vw; left: 50%; translate: -50% 0; top: 13%; }
+.r2c .r2-subject { left: 50%; translate: -50% 0; width: 14vw; top: 18%; }
+.r2c .r2-slash { top: 66%; }
+
+@media (max-width: 900px) {
+  .r2c .r2-name { display: block; }
+  .r2c .r2c-w { display: block; }
+  .r2c .r2c-w + .r2c-w { text-align: right; }
+  .r2c .r2-halo { width: 78vw; left: 11vw; translate: none; top: 0; }
+  .r2c .r2-subject { left: 58vw; translate: none; width: 36vw; top: 20px; }
+  .r2c .r2-slash { top: auto; }
+}

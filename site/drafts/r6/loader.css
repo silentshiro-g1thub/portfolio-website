@@ -1,0 +1,76 @@
+/* Round 6 loaders. Everything that moves animates transform or opacity only.
+   --lp (0 to 1) is written by the loader's rAF loop. */
+.ld { --lp: 0; --ink: #1a1208; --red: #9e0f16; --cream: #efe3c8;
+  position: fixed; inset: 0; z-index: 100; overflow: hidden; color: var(--ink); font-family: var(--font-sans); }
+.ld::before { content: ""; position: absolute; inset: 0; background: var(--cream); }
+.ld > * { will-change: transform, opacity; }
+.ld img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ld-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.ld-count { font-family: var(--font-serif); font-size: clamp(96px, 16vw, 240px); line-height: 0.85; color: var(--red); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.ld-count--sm { font-size: 15px; line-height: 1; letter-spacing: 0.14em; font-family: var(--font-mono); color: var(--ink); }
+.ld-cap { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #5e4a2c; }
+.ld-line { position: relative; display: block; width: min(320px, 60vw); height: 2px; background: rgba(122, 100, 64, 0.3); overflow: hidden; }
+.ld-line > span { position: absolute; inset: 0; background: var(--red); transform-origin: left center; transform: scaleX(var(--lp)); }
+
+/* A. Sunrise: the sun warms as it loads; the curtain lifts away. */
+.ld--sunrise .ld-glow { position: absolute; left: 50%; top: 50%; width: 120vmax; height: 80vmax; margin: -40vmax 0 0 -60vmax; mix-blend-mode: multiply;
+  opacity: calc(0.08 + var(--lp) * 0.32); transform: scale(calc(0.7 + var(--lp) * 0.3));
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); }
+.ld--sunrise .ld-glow img { filter: sepia(0.3) saturate(1.8) brightness(1.7); }
+.ld--sunrise.is-out { transform: translateY(-100%); transition: transform 1050ms cubic-bezier(0.76, 0, 0.24, 1) 120ms; }
+
+/* B. The slash: the band grows with progress, then swells to fill the screen and fades. */
+.ld--slash .ld-band { position: absolute; left: -10vw; right: -10vw; top: 50%; height: 22vh; margin-top: -11vh; background: var(--red);
+  transform-origin: left center; transform: skewX(-12deg) scaleX(var(--lp)); }
+.ld--slash .ld-center { justify-content: space-between; padding: 11vh 0 9vh; }
+.ld--slash.is-out .ld-band { transform: skewX(-12deg) scaleX(1.2) scaleY(6); transition: transform 650ms cubic-bezier(0.7, 0, 0.3, 1); }
+.ld--slash.is-out .ld-center { opacity: 0; transition: opacity 200ms; }
+.ld--slash.is-out { opacity: 0; transition: opacity 600ms ease 620ms; }
+
+/* C. Halo: a real sun halo brightens and widens; it blooms out to reveal the page. */
+.ld--halo .ld-halo { position: absolute; left: 50%; top: 50%; width: 70vmin; height: 70vmin; margin: -35vmin 0 0 -35vmin; border-radius: 50%; mix-blend-mode: multiply;
+  opacity: calc(0.25 + var(--lp) * 0.75); transform: scale(calc(0.55 + var(--lp) * 0.45));
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); }
+.ld--halo .ld-halo img { filter: grayscale(1) sepia(0.9) saturate(1.4) contrast(1.4) brightness(1.1); }
+.ld--halo .ld-word { position: relative; font-family: var(--font-serif); font-size: clamp(30px, 4vw, 60px); letter-spacing: 0.3em; text-indent: 0.3em; text-transform: uppercase; color: var(--ink); opacity: calc(0.15 + var(--lp) * 0.85); }
+.ld--halo.is-out .ld-halo { transform: scale(4); opacity: 0; transition: transform 1100ms cubic-bezier(0.3, 0, 0.2, 1), opacity 900ms ease 200ms; }
+.ld--halo.is-out .ld-center { opacity: 0; transform: scale(1.15); transition: opacity 500ms, transform 700ms; }
+.ld--halo.is-out::before { opacity: 0; transition: opacity 800ms ease 350ms; }
+
+/* D. Feather: a real feather drifts down as progress; the screen splits open. */
+.ld--feather::before { display: none; }
+.ld-half { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--cream); }
+.ld-half--l { left: 0; }
+.ld-half--r { right: 0; }
+.ld--feather .ld-feather { position: absolute; left: 50%; top: -6vh; width: 34vmin; height: 24vmin; margin-left: -17vmin; mix-blend-mode: multiply;
+  transform: translateY(calc(var(--lp) * 62vh)) rotate(calc(-30deg + var(--lp) * 70deg)) translateX(calc(var(--lp) * 6vw));
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); }
+.ld--feather .ld-feather img { filter: invert(1) grayscale(1) contrast(1.4); object-fit: contain; }
+.ld-corner { position: absolute; left: 32px; right: 32px; bottom: 28px; display: flex; justify-content: space-between; align-items: baseline; }
+.ld--feather.is-out .ld-half--l { transform: translateX(-101%); transition: transform 1000ms cubic-bezier(0.76, 0, 0.24, 1) 100ms; }
+.ld--feather.is-out .ld-half--r { transform: translateX(101%); transition: transform 1000ms cubic-bezier(0.76, 0, 0.24, 1) 100ms; }
+.ld--feather.is-out .ld-feather, .ld--feather.is-out .ld-corner { opacity: 0; transition: opacity 300ms; }
+
+/* E. The name: letters rise in the hero's exact place; the cream falls away and the name stays. */
+.ld-name { position: absolute; left: 0; right: 0; top: 7%; margin: 0; text-align: center; white-space: nowrap;
+  font-size: 15vw; line-height: 0.9; letter-spacing: 0.01em; text-transform: uppercase; color: var(--red);
+  transform: scaleY(1.5); transform-origin: top center; }
+.ld-l { --t: clamp(0, calc(var(--i) + 1 - var(--lp) * (var(--n) + 1)), 1); display: inline-block; overflow: hidden; vertical-align: top; padding-top: 0.04em; }
+.ld-l > span { display: inline-block; transform: translateY(calc(var(--t) * 110%)); }
+.ld-foot { position: absolute; left: 50%; bottom: 40px; translate: -50% 0; display: flex; align-items: center; gap: 16px; }
+.ld--name.is-out::before { opacity: 0; transition: opacity 700ms ease; }
+.ld--name.is-out .ld-foot { opacity: 0; transition: opacity 250ms; }
+.ld--name.is-out .ld-name { opacity: 0; transition: opacity 300ms ease 750ms; }
+
+@media (max-width: 900px) {
+  .ld-name { position: absolute; top: 50%; translate: 0 -60%; font-size: 19vw; white-space: normal; transform: scaleY(1.3); }
+  .ld--name.is-out .ld-name { transition-delay: 300ms; }
+}
+
+/* Motion off: no movement, just a short fade. */
+html[data-motion="off"] .ld *, html[data-motion="off"] .ld::before { transition: none !important; }
+html[data-motion="off"] .ld.is-out { opacity: 0; transform: none; transition: opacity 200ms !important; }
+/* Words never break inside: lines wrap only between them. */
+.ld-word-run { white-space: nowrap; }
+/* Once leaving, the loader never catches a click. */
+.ld.is-out, .ld.is-out * { pointer-events: none; }

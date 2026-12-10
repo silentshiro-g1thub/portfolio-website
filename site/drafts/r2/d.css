@@ -1,0 +1,3 @@
+/* Paper: a heavier outline so the name holds on the light ground. */
+.r2d .r2-name { -webkit-text-stroke-width: 2px; }
+body:has(.r2d) { background: var(--paper-50); }

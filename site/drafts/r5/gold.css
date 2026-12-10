@@ -1,0 +1,50 @@
+/* Round 5: the Icarus gold, carried through the whole page. `.g5` on the page root. */
+.g5 {
+  --aura-tint: grayscale(1) sepia(1) saturate(1.5) hue-rotate(-8deg) brightness(1.05);
+  --ground: #0a0603; --panel: #1a120a; --text: #f6ead0; --text-muted: #b8a47c; --line: #8a7550;
+  --signal: #c0131d; --on-signal: #f6ead0; --focus: #f6ead0; --m-gold: #e2b964;
+  background: var(--ground);
+}
+body:has(.g5) { background: #0a0603; }
+.g5 .ah { background: #0a0603; }
+
+/* Daylight variant: bright gold sky, ink type, deep red. */
+.g5.g5-day {
+  --aura-tint: grayscale(1) sepia(0.8) saturate(1.2) hue-rotate(-6deg) brightness(1.08) contrast(1.05);
+  --ground: #efe3c8; --panel: #e4d4b2; --text: #1a1208; --text-muted: #5e4a2c; --line: #7a6440;
+  --signal: #9e0f16; --on-signal: #f6ead0; --focus: #1a1208;
+}
+body:has(.g5-day) { background: #efe3c8; }
+.g5-day .ah { background: #efe3c8; }
+
+/* The lower page in gold. */
+.g5 .m-work { background: linear-gradient(180deg, rgba(226,185,100,0.06), transparent 40%); }
+.g5 .m-statement { color: var(--text); font-style: italic; }
+.g5 .m-about { overflow: hidden; isolation: isolate; }
+.g5 .m-about::before {
+  content: ""; position: absolute; z-index: -1; right: -6%; top: -10%; width: 46%; height: 130%;
+  background: url("/img/aura/angel-wings-close.webp") center / cover;
+  filter: grayscale(1) sepia(1) saturate(1.4) hue-rotate(-8deg) brightness(0.55) contrast(1.2); opacity: 0.55;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%);
+}
+.g5-day .m-about::before { filter: grayscale(1) sepia(0.7) saturate(1.1) brightness(1.05); opacity: 0.4; }
+.g5 .m-contact { position: relative; overflow: hidden; isolation: isolate; }
+.g5 .m-contact::before {
+  content: ""; position: absolute; z-index: -1; right: 4%; top: 50%; width: 46vh; height: 46vh; translate: 0 -50%; border-radius: 50%;
+  background: url("/img/aura/sun-halo.webp") center / cover;
+  filter: grayscale(1) sepia(1) saturate(1.6) hue-rotate(-10deg) brightness(1.1) contrast(1.2); opacity: 0.55; mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
+.g5-day .m-contact::before { mix-blend-mode: multiply; filter: grayscale(1) sepia(0.8) brightness(0.95) contrast(1.3); opacity: 0.35; }
+.g5 .m-mail:hover { color: var(--m-gold); }
+.g5-day .m-mail:hover { color: var(--signal); }
+
+@media (max-width: 900px) {
+  .g5 .m-about::before { width: 100%; right: 0; opacity: 0.3; }
+  .g5 .m-contact::before { width: 60vw; height: 60vw; right: -10vw; }
+}
+
+/* The email: hover never makes it the same colour as what is behind it. Off the slash it turns red;
+   on the slash (contact section in view) it stays cream. Both get an underline so hover still shows. */
+.g5 .m-mail:hover, .g5 .m-mail:focus-visible { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
+.g5 .m-mail.is-active:hover, .g5 .m-mail.is-active:focus-visible { color: var(--on-signal); }

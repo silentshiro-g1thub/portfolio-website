@@ -1,0 +1,80 @@
+/* Round 7 combined loader. Transform and opacity only; --lp (0 to 1) comes from the rAF loop. */
+.dw { --lp: 0; --ink: #1a1208; --red: #9e0f16; --cream: #efe3c8; --edge: calc(var(--lp) * 120vw - 10vw);
+  position: fixed; inset: 0; z-index: 100; overflow: hidden; color: var(--ink); }
+.dw > * { will-change: transform, opacity; }
+.dw img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Ground: two cream halves (so it can split, 6D). */
+.dw-half { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--cream); }
+.dw-half--l { left: 0; } .dw-half--r { right: 0; }
+.dw-red { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--red); opacity: 0; }
+.dw-red--l { left: 0; } .dw-red--r { right: 0; }
+
+/* The warm glow (6A). */
+.dw-glow { position: absolute; left: 50%; top: 50%; width: 120vmax; height: 80vmax; margin: -40vmax 0 0 -60vmax; mix-blend-mode: multiply;
+  opacity: calc(0.08 + var(--lp) * 0.3); transform: scale(calc(0.7 + var(--lp) * 0.3));
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); mask-image: radial-gradient(closest-side, #000 30%, transparent 100%); }
+.dw-glow img { filter: sepia(0.3) saturate(1.8) brightness(1.7); }
+
+/* The slash (6B): grows from the left with progress. */
+.dw-band { position: absolute; left: -10vw; width: 120vw; top: 50%; height: 22vh; margin-top: -11vh; background: var(--red);
+  transform-origin: left center; transform: skewX(-12deg) scaleX(var(--lp)); }
+.dw--band-thin .dw-band { height: 6px; margin-top: 150px; }
+.dw--band-thin .dw-line { display: none; }
+/* With the counter centred, the wide slash runs below it so red never sits on red. */
+.dw--counter-center.dw--band-wide .dw-band { top: 76%; height: 14vh; margin-top: -7vh; }
+
+/* The feather (6D). */
+.dw-feather { position: absolute; left: 0; top: 50%; width: 26vmin; height: 18vmin; margin: -9vmin 0 0 -13vmin; mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); }
+.dw-feather img { object-fit: contain; filter: invert(1) grayscale(1) contrast(1.4); }
+/* Riding the leading edge of the slash, bobbing as it goes. */
+.dw--feather-edge .dw-feather { transform: translate(var(--edge), calc(-16vh + sin(var(--lp) * 12rad) * 2vh)) rotate(calc(-20deg + var(--lp) * 50deg)); }
+.dw--band-thin.dw--feather-edge .dw-feather { transform: translate(var(--edge), calc(120px + sin(var(--lp) * 12rad) * 10px)) rotate(calc(-20deg + var(--lp) * 50deg)) scale(0.6); }
+/* Or drifting down the screen. */
+.dw--feather-drift .dw-feather { left: 50%; top: -6vh; margin-top: 0; transform: translateY(calc(var(--lp) * 70vh)) translateX(calc(sin(var(--lp) * 9rad) * 8vw)) rotate(calc(-30deg + var(--lp) * 70deg)); }
+
+/* The counter (6A's red Didone). */
+.dw-count-wrap { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.dw-count { font-family: var(--font-serif); font-size: clamp(90px, 15vw, 230px); line-height: 0.85; color: var(--red); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.dw-cap { font-family: var(--font-sans); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #5e4a2c; }
+.dw-line { position: relative; display: block; width: min(320px, 60vw); height: 2px; background: rgba(122, 100, 64, 0.3); overflow: hidden; }
+.dw-line > span { position: absolute; inset: 0; background: var(--red); transform-origin: left center; transform: scaleX(var(--lp)); }
+.dw--counter-top .dw-count-wrap { top: 9vh; }
+.dw-cap--foot { position: absolute; left: 0; right: 0; bottom: 8vh; text-align: center; }
+.dw.is-out .dw-cap--foot { opacity: 0; transition: opacity 280ms ease; }
+.dw--counter-center .dw-count-wrap { top: 50%; transform: translateY(-62%); }
+.dw--counter-edge .dw-count-wrap { left: 0; right: auto; top: 50%; margin-top: 13vh; align-items: flex-start; transform: translateX(max(3vw, calc(var(--edge) - 100% - 6vw))); }
+.dw--counter-edge .dw-count { font-size: clamp(48px, 6vw, 88px); }
+
+/* ---------- Exits ---------- */
+.dw.is-out .dw-count-wrap, .dw.is-out .dw-feather, .dw.is-out .dw-glow { opacity: 0; transition: opacity 280ms ease; }
+.dw.is-out .dw-feather { transform: translate(calc(var(--edge) + 20vw), -40vh) rotate(60deg); transition: opacity 500ms ease, transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.dw--feather-drift.is-out .dw-feather { transform: translate(10vw, -30vh) rotate(80deg); }
+
+/* swell: the slash fills the screen red (6B). */
+.dw--exit-swell-split.is-out .dw-band, .dw--exit-swell-lift.is-out .dw-band { transform: skewX(-12deg) scaleX(1.25) scaleY(7); transition: transform 600ms cubic-bezier(0.7, 0, 0.3, 1); }
+/* ...then the red splits open (6D)... */
+.dw--exit-swell-split.is-out .dw-red { opacity: 1; transition: opacity 1ms linear 600ms, transform 950ms cubic-bezier(0.76, 0, 0.24, 1) 640ms; }
+.dw--exit-swell-split.is-out .dw-red--l { transform: translateX(-101%); }
+.dw--exit-swell-split.is-out .dw-red--r { transform: translateX(101%); }
+.dw--exit-swell-split.is-out .dw-band, .dw--exit-swell-split.is-out .dw-half { opacity: 0; transition: transform 600ms cubic-bezier(0.7, 0, 0.3, 1), opacity 1ms linear 620ms; }
+/* ...or the red lifts away (6A). */
+.dw--exit-swell-lift.is-out { transform: translateY(-100%); transition: transform 950ms cubic-bezier(0.76, 0, 0.24, 1) 620ms; }
+/* split: the cream itself splits (6D). */
+.dw--exit-split.is-out .dw-band { opacity: 0; transition: opacity 250ms; }
+.dw--exit-split.is-out .dw-half--l { transform: translateX(-101%); transition: transform 1000ms cubic-bezier(0.76, 0, 0.24, 1) 150ms; }
+.dw--exit-split.is-out .dw-half--r { transform: translateX(101%); transition: transform 1000ms cubic-bezier(0.76, 0, 0.24, 1) 150ms; }
+/* lift: the curtain lifts (6A). */
+.dw--exit-lift.is-out { transform: translateY(-100%); transition: transform 1050ms cubic-bezier(0.76, 0, 0.24, 1) 150ms; }
+
+.dw.is-out, .dw.is-out * { pointer-events: none; }
+
+@media (max-width: 900px) {
+  .dw-band { height: 16vh; margin-top: -8vh; }
+  .dw--counter-top .dw-count-wrap { top: 12vh; }
+}
+
+/* Motion off: no movement, a short fade. */
+html[data-motion="off"] .dw *, html[data-motion="off"] .dw { transition: none !important; }
+html[data-motion="off"] .dw.is-out { opacity: 0; transform: none; transition: opacity 200ms !important; }

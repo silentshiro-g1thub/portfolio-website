@@ -1,0 +1,37 @@
+/* 4D Knight: black and white, blood red type. */
+.a4d {
+  --aura-tint: grayscale(1) contrast(1.3) brightness(1.08);
+  --ground: #050505;
+}
+.a4d .ah { background: #050505; }
+.a4d .ah-bg > img { filter: grayscale(1) contrast(1.35) brightness(0.55); object-position: 50% 30%; }
+.a4d-dust { inset: 0; opacity: 0.35; z-index: var(--layer-label); }
+.a4d-dust > img { filter: grayscale(1); }
+
+.a4d-name {
+  position: absolute; z-index: var(--layer-ghost); left: 0; right: 0; top: 6%; margin: 0; text-align: center; white-space: nowrap;
+  font-family: "UnifrakturMaguntia", var(--font-serif); font-weight: 400; font-size: 13.5vw; line-height: 1; color: var(--m-blood);
+  text-shadow: 0 0 40px rgba(227, 20, 29, 0.45);
+}
+.a4d-fig { left: 50%; width: 46vh; margin-left: -23vh; top: 18%; height: 110vh; }
+.a4d-sword { left: 50%; margin-left: 15vh; top: 20%; width: 20vh; height: 88vh; }
+.a4d-sword .a-glow-base { filter: grayscale(1) contrast(1.3) brightness(1.1); }
+
+.a4d-col { top: 46%; width: 230px; font-size: 12px; line-height: 17px; }
+.a4d-col--l { left: var(--space-16); }
+.a4d-col--r { right: var(--space-16); }
+.a4d-cap { right: var(--space-16); top: 38%; color: var(--m-blood); font-weight: 700; }
+.a4d-slash { left: var(--space-16); top: 72%; width: 30%; }
+
+/* Preview stage: a project poster under a halo, in black and white. */
+.a4d-stage { background: radial-gradient(60% 50% at 50% 35%, #1b1b1b, transparent 70%); }
+.a4d-ring { position: absolute; left: 22%; width: 56%; top: 2%; z-index: var(--layer-label); }
+.a4d-ring ellipse { stroke: #f4f1ea; }
+.a4d-thumb { position: absolute; z-index: var(--layer-subject); left: 18%; width: 64%; top: 8%; height: 62%; animation: td-in 240ms ease-out; }
+
+@media (max-width: 900px) {
+  .a4d-name { position: relative; top: auto; margin-top: var(--space-8); font-size: 22vw; white-space: normal; line-height: 1; }
+  .ah .a4d-fig { width: 230px; height: 560px; margin: -20px auto 0; }
+  .a4d-sword { display: none; }
+  .a4d-cap { display: none; }
+}

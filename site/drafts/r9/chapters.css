@@ -1,0 +1,68 @@
+/* Round 9: 8D's chapters on 8C's flight. Movement by transform / translate only. */
+.w9-head { display: flex; justify-content: space-between; padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); color: var(--text-muted); }
+.w9-track { list-style: none; margin: 0; padding: 0; }
+.w9 img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.1; filter: var(--aura-tint); }
+.mood a.w9-link { color: var(--text); text-decoration: none; }
+.w9-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
+
+.w9-num { font-size: clamp(140px, 15vw, 260px); line-height: 0.8; letter-spacing: -0.03em; color: var(--signal); transform: scaleY(1.4); }
+.w9-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); min-width: 0; }
+.w9-meta, .w9-go, .w9-hint { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); }
+.w9-title { position: relative; font-size: clamp(40px, 3.8vw, 60px); line-height: 1; }
+.w9-title::after { content: ""; position: absolute; left: -4px; right: -4px; bottom: -6px; height: 6px; background: var(--signal);
+  transform: skewX(-12deg) scaleX(0); transform-origin: left center; transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.w9-link:hover .w9-title::after, .w9-link:focus-visible .w9-title::after { transform: skewX(-12deg) scaleX(1); }
+.w9-sum { max-width: 36ch; font-family: var(--font-serif); font-style: italic; font-size: 19px; line-height: 1.45; }
+.w9-stack { font-family: var(--font-mono); font-size: 12px; line-height: 1.6; color: var(--text-muted); }
+.w9-go { color: var(--text); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.w9-link:hover .w9-go { color: var(--signal); }
+.w9-img { display: block; overflow: hidden; background: var(--panel);
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); }
+.w9-intro p { margin: 0; font-size: clamp(40px, 4.4vw, 68px); line-height: 1; }
+.w9-intro em { color: var(--signal); }
+.w9-line, .w9-counter { display: none; }
+
+/* ---------- Pinned: the chapters travel sideways ---------- */
+.g5 .m-work:has(.w9.is-pinned) { padding-top: 0; padding-bottom: 0; }
+.w9.is-pinned .w9-stage { position: sticky; top: 0; height: 100vh; margin-inline: calc(-1 * var(--space-16)); padding: var(--space-12) var(--space-16) var(--space-8);
+  display: flex; flex-direction: column; overflow: hidden; }
+.w9.is-pinned .w9-body { flex: 1; display: flex; align-items: center; min-height: 0; }
+.w9.is-pinned .w9-view { flex: 1; min-width: 0; }
+.w9.is-pinned .w9-track { display: flex; will-change: transform; }
+.w9.is-pinned .w9-intro { flex: none; width: 30vw; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: var(--space-8); padding-right: var(--space-8); }
+.w9.is-pinned .w9-ch { flex: none; width: 78vw; padding: 0 var(--space-12); border-left: 1px solid var(--line); }
+.w9.is-pinned .w9-link { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; height: 64vh; }
+.w9.is-pinned .w9-num { will-change: translate; }
+.w9.is-pinned .w9-img { height: 60vh; }
+.w9.is-pinned .w9-line { display: block; position: relative; height: 2px; background: rgba(122, 100, 64, 0.3); }
+.w9.is-pinned .w9-line > span { position: absolute; inset: 0; background: var(--signal); transform: scaleX(0); transform-origin: left center; }
+
+/* Counter: one numeral held at the left; the chapters carry no numeral of their own. */
+.w9--counter.is-pinned .w9-counter { display: block; flex: none; width: 21vw; margin-right: var(--space-8); text-align: left;
+  font-size: clamp(160px, 17vw, 300px); line-height: 0.8; letter-spacing: -0.03em; color: var(--signal); transform-origin: left center; }
+.w9--counter.is-pinned .w9-body { position: relative; }
+.w9--counter.is-pinned .w9-counter { scale: 1 1.4; }
+.w9--counter.is-pinned .w9-view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%); mask-image: linear-gradient(90deg, transparent, #000 6%); }
+.w9--counter.is-pinned .w9-num { display: none; }
+.w9--counter.is-pinned .w9-link { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+.w9--counter.is-pinned .w9-img { order: -1; }
+.w9--counter.is-pinned .w9-ch { width: 62vw; }
+
+/* ---------- Not pinned (motion off, narrow screens): 8D's chapters, stacked ---------- */
+.w9:not(.is-pinned) .w9-intro { padding: var(--space-12) 0 var(--space-8); }
+.w9:not(.is-pinned) .w9-hint { display: none; }
+.w9:not(.is-pinned) .w9-ch { border-bottom: 1px solid var(--line); }
+.w9:not(.is-pinned) .w9-link { display: grid; grid-template-columns: 24% 1fr 30%; gap: var(--space-8); align-items: center; padding: var(--space-12) 0; }
+.w9:not(.is-pinned) .w9-ch:nth-child(odd) .w9-link { grid-template-columns: 30% 1fr 24%; }
+.w9:not(.is-pinned) .w9-ch:nth-child(odd) .w9-num { order: 3; text-align: right; }
+.w9:not(.is-pinned) .w9-ch:nth-child(odd) .w9-img { order: 1; }
+.w9:not(.is-pinned) .w9-ch:nth-child(odd) .w9-text { order: 2; }
+.w9:not(.is-pinned) .w9-img { height: 380px; }
+@media (max-width: 900px) {
+  .w9:not(.is-pinned) .w9-link, .w9:not(.is-pinned) .w9-ch:nth-child(odd) .w9-link { grid-template-columns: 1fr; gap: var(--space-4); padding: var(--space-8) 0; }
+  .w9:not(.is-pinned) .w9-ch .w9-num { order: 0; text-align: left; font-size: 120px; transform-origin: top left; margin-bottom: 0.35em; }
+  .w9:not(.is-pinned) .w9-ch .w9-text { order: 2; }
+  .w9:not(.is-pinned) .w9-ch .w9-img { order: 3; height: 280px; }
+}
+
+html[data-motion="off"] .w9 * , html[data-motion="off"] .w9 *::after { transition: none !important; }

@@ -1,0 +1,49 @@
+/* Round 2 shared hero. Desktop: everything is placed against the hero. Narrow: the stage becomes a
+   fixed-height block under the name so the slash text and the subject never collide. */
+.r2-hero { position: relative; height: 100vh; min-height: 760px; overflow: hidden; }
+.r2-top { position: relative; z-index: var(--layer-label); display: flex; justify-content: space-between; padding: var(--space-8) var(--space-16); font-size: 15px; color: var(--text-muted); }
+.r2-nav { display: flex; gap: var(--space-8); }
+.r2-nav a { text-decoration: none; }
+.r2-nav a:hover { color: var(--text); }
+
+.r2-name {
+  position: absolute; z-index: var(--layer-ghost); left: var(--space-16); right: var(--space-16); top: 10%; margin: 0;
+  font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(120px, 21vw, 340px); line-height: 0.8; letter-spacing: -0.01em;
+  color: transparent; -webkit-text-stroke: 1.5px var(--line);
+}
+
+.r2-stage { position: absolute; inset: 0; pointer-events: none; }
+.r2-stage a { pointer-events: auto; }
+.r2-halo { width: min(42vw, 600px); left: 54%; top: 16%; }
+.r2-subject { position: absolute; z-index: var(--layer-subject); left: 64%; width: min(18vw, 260px); top: 22%; bottom: -12%; }
+
+.r2-slash { position: absolute; z-index: var(--layer-slash); left: 0; right: 0; top: 63%; padding: var(--space-6) var(--space-16); display: grid; align-items: center; column-gap: var(--space-6); text-decoration: none; }
+.r2-slash--left { grid-template-columns: auto auto auto 1fr; }
+.r2-slash--split { grid-template-columns: auto auto 1fr auto auto; }
+.r2-slash--split .r2-slash-result { grid-column: 4; }
+.r2-slash-num { font-family: var(--font-display); font-weight: 900; font-size: 72px; line-height: 0.85; }
+.r2-slash-title { font-family: var(--font-display); font-weight: 800; font-size: 48px; line-height: 0.9; text-transform: uppercase; max-width: 7em; }
+.r2-slash-result { font-size: 15px; font-weight: 600; }
+.r2-slash-link { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+
+.r2-bottom { position: absolute; z-index: var(--layer-label); left: var(--space-16); right: var(--space-16); bottom: var(--space-8); display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-8); }
+.r2-intro { margin: 0; max-width: 38ch; font-size: 15px; line-height: 23px; color: var(--text-muted); }
+.r2-avail { margin: 0; font-size: 15px; line-height: 23px; color: var(--text-muted); text-align: right; max-width: 24ch; }
+
+@media (max-width: 900px) {
+  .r2-hero { height: auto; min-height: 0; }
+  .r2-top { padding: var(--space-6) 20px; flex-direction: column; gap: var(--space-3); }
+  .r2-nav { gap: var(--space-4); flex-wrap: wrap; }
+  .r2-name { position: relative; left: auto; right: auto; top: auto; padding: var(--space-6) 20px 0; font-size: 26vw; }
+  .r2-stage { position: relative; inset: auto; height: 440px; margin-top: var(--space-4); }
+  .r2-halo { width: 78vw; left: 11vw; top: 0; }
+  .r2-subject { left: 58vw; width: 36vw; top: 20px; bottom: auto; height: 440px; }
+  .r2-slash, .r2-slash--left, .r2-slash--split { top: auto; bottom: 40px; grid-template-columns: auto 1fr; row-gap: var(--space-1); padding: var(--space-4) 20px; }
+  .r2-slash-num { font-size: 40px; grid-row: span 3; align-self: start; }
+  .r2-slash-title { font-size: 26px; }
+  .r2-slash-title, .r2-slash-result, .r2-slash-link { grid-column: 2; max-width: calc(58vw - 90px); }
+  .r2-slash--split .r2-slash-result { grid-column: 2; }
+  .r2-bottom { position: relative; left: auto; right: auto; bottom: auto; flex-direction: column; align-items: flex-start; padding: var(--space-8) 20px; }
+  .r2-avail { text-align: left; }
+}

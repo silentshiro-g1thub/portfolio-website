@@ -1,0 +1,58 @@
+/* The stack marquee. Moves by transform only; the duration comes from the list's length. */
+.mq { --mq-ink: var(--text); position: absolute; z-index: var(--layer-label); color: var(--mq-ink); }
+.mq-label { display: block; margin-bottom: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
+.mq-view { overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.mq-track { display: flex; width: max-content; animation: mq-x var(--mq-dur, 40s) linear infinite; will-change: transform; }
+.mq-list { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.mq-item { display: flex; align-items: center; gap: 18px; padding-right: 18px; white-space: nowrap;
+  font-family: var(--font-serif); font-style: italic; font-size: 24px; line-height: 1.3; text-shadow: 0 1px 12px rgba(239, 227, 200, 0.9); }
+.mq-sep { color: var(--signal); flex: none; }
+.mq:hover .mq-track { animation-play-state: paused; }
+.mq--rev .mq-track { animation-direction: reverse; }
+@keyframes mq-x { to { transform: translate3d(-50%, 0, 0); } }
+@keyframes mq-y { to { transform: translate3d(0, -50%, 0); } }
+
+/* Upward column. */
+.mq--v .mq-view { -webkit-mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent); }
+.mq--v .mq-track, .mq--v .mq-list { flex-direction: column; width: auto; }
+.mq--v .mq-track { animation-name: mq-y; }
+.mq--v .mq-item { padding: 0 0 12px; gap: 12px; }
+
+/* ---------- Placements in the 5B hero ---------- */
+/* Under the slash, bottom left. */
+.mq-left { left: var(--space-16); top: 81%; width: 27%; }
+/* Two rows under the slash, running opposite ways (the second marquee drops its caption). */
+.mq-left2 { left: var(--space-16); top: calc(81% + 64px); width: 27%; }
+.mq-left2 .mq-label { display: none; }
+/* Under the note, right column, sideways, in small capitals. */
+.mq-right { right: var(--space-16); top: 61%; width: 260px; }
+.mq-right .mq-item, .mq-rightv .mq-item { font-family: var(--font-mono); font-style: normal; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+/* Under the note, right column, scrolling upward. */
+.mq-rightv { right: var(--space-16); top: 59%; width: 240px; }
+.mq-rightv .mq-view { height: 26vh; }
+/* A full-width ink band along the foot of the hero, like an engraved plinth. */
+.mq-foot { left: 0; right: 0; bottom: 64px; display: flex; align-items: center; gap: var(--space-6); padding: 10px 0 10px var(--space-16); background: #1a1208; --mq-ink: #f6ead0; }
+.mq-foot .mq-label { margin: 0; flex: none; color: #c9b48a; }
+.mq-foot .mq-view { flex: 1; }
+.mq-foot .mq-item { font-size: 22px; text-shadow: none; }
+.mq-foot .mq-sep { color: #e2b964; }
+
+/* Narrow screens: every placement becomes a sideways strip in the flow of the hero. */
+@media (max-width: 900px) {
+  .ah .mq { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: auto; margin: var(--space-6) 20px 0; }
+  .ah .mq-foot { margin: var(--space-6) 0 0; padding-left: 20px; }
+  .ah .mq-left2 { margin-top: 8px; }
+  .mq--v .mq-view { height: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .mq--v .mq-track, .mq--v .mq-list { flex-direction: row; width: max-content; }
+  .mq--v .mq-track { animation-name: mq-x; }
+  .mq--v .mq-item { padding: 0 12px 0 0; }
+  .mq-item { font-size: 20px; }
+}
+
+/* Motion off: still. The list shows once and scrolls by hand (sideways, or down in the column). */
+html[data-motion="off"] .mq-track { animation: none; }
+html[data-motion="off"] .mq-list[aria-hidden] { display: none; }
+html[data-motion="off"] .mq-view { overflow: auto; scrollbar-width: thin; -webkit-mask-image: none; mask-image: none; }
+html[data-motion="off"] .mq-left2 { display: none; }

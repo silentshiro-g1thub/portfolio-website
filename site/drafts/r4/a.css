@@ -1,0 +1,34 @@
+/* 4A Fallen: teal aura. The slash is bone on ink. */
+.a4a {
+  --aura-tint: grayscale(1) sepia(0.6) hue-rotate(128deg) saturate(1.7) brightness(1);
+  --signal: var(--text); --on-signal: var(--m-ink); --ground: #040a0a;
+}
+.a4a .ah { background: #040a0a; }
+.a4a .ah-bg > img { filter: grayscale(1) sepia(0.6) hue-rotate(130deg) saturate(1.5) brightness(0.6) contrast(1.2); }
+.a4a-dust { inset: 0; opacity: 0.45; z-index: var(--layer-label); }
+.a4a-dust > img { filter: grayscale(1) sepia(0.4) hue-rotate(130deg) saturate(1.4); }
+
+.a4a-name {
+  position: absolute; z-index: var(--layer-ghost); left: 0; right: 0; top: 9%; text-align: center; white-space: nowrap;
+  font-size: 18.5vw; color: #e9f2ee; transform: scaleY(1.55); transform-origin: top center;
+  text-shadow: 0 0 40px rgba(140, 220, 205, 0.45);
+}
+.a4a-fig { left: 50%; width: 82vh; margin-left: -41vh; top: 13%; height: 100vh; }
+.a4a-feather { width: 260px; height: 180px; opacity: 0.55; }
+.a4a-feather > img { filter: grayscale(1) brightness(1.1); }
+.a4a-feather--1 { right: 6%; top: 26%; transform: rotate(-28deg); }
+.a4a-feather--2 { left: 7%; top: 62%; transform: rotate(18deg) scale(0.7); opacity: 0.4; }
+
+.a4a-vert { left: 34px; top: 50%; translate: 0 -50%; }
+.a4a-sub { position: absolute; z-index: var(--layer-label); left: var(--space-16); top: 56%; font-style: italic; font-size: 28px; line-height: 1.1; color: #e9f2ee; max-width: 10em; text-shadow: 0 1px 12px rgba(0,0,0,0.8); }
+.a4a-note { right: var(--space-16); top: 56%; width: 250px; }
+.a4a-spark { position: absolute; z-index: var(--layer-label); right: var(--space-16); top: 52%; display: flex; gap: 6px; color: var(--text); }
+.a4a-slash { left: var(--space-16); top: 72%; width: 30%; }
+
+@media (max-width: 900px) {
+  .a4a-name { position: relative; top: auto; margin-top: var(--space-8); font-size: 22vw; white-space: normal; line-height: 0.8; transform: scaleY(1.3); }
+  .ah .a4a-fig { width: 100%; height: 420px; margin-top: -60px; }
+  .a4a-feather { display: none; }
+  .a4a-sub { position: relative; left: auto; top: auto; margin: var(--space-6) 20px 0; font-size: 24px; }
+  .a4a-spark { display: none; }
+}

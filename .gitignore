@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-site/
+*.tsbuildinfo
+.design-sync/.cache/
+.design-sync/sb-reference/
+.design-sync/learnings/
+.ds-sync/
+ds-bundle/

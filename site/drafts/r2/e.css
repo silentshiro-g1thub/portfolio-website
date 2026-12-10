@@ -1,0 +1,15 @@
+/* The hero slash retracts when the hero leaves view; the text on it falls back to `text`. */
+.r2e .r2-slash::before { transform-origin: left center; transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.r2e .r2-slash { transition: color 200ms; }
+.r2e .r2-slash.is-gone { color: var(--text); }
+.r2e .r2-slash.is-gone::before { transform: skewX(var(--slash-skew)) scaleX(0); }
+
+/* In the list, only the active row carries the slash: hover alone never paints a second one. */
+.r2e .r2e-row:not(.is-active):hover::before { transform: skewX(var(--slash-skew)) scaleX(0); }
+.r2e .r2e-row:not(.is-active):hover, .r2e .r2e-row:not(.is-active):hover .pf-muted { color: var(--text); }
+.r2e .r2e-row:not(.is-active):hover .pf-muted { color: var(--text-muted); }
+.r2e .r2e-row.is-active::before { transform: skewX(var(--slash-skew)) scaleX(1); }
+.r2e .r2e-row.is-active, .r2e .r2e-row.is-active .pf-muted { color: var(--on-signal); }
+
+/* Motion off (system setting or the drafts switch). */
+html[data-motion="off"] .r2e .r2-slash::before { transition: none;}

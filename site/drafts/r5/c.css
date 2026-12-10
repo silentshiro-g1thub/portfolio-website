@@ -1,0 +1,18 @@
+/* 5C The fall: a tall track with the hero pinned inside it; --p runs 0 to 1 through the track. */
+.c5-track { --p: 0; position: relative; height: 190vh; }
+.c5-pin { position: sticky; top: 0; }
+.c5-bg > img { transform: scale(calc(1 + var(--p) * 0.12)); }
+.c5-bg { filter: brightness(calc(1 - var(--p) * 0.55)); }
+.c5-light { opacity: calc(0.7 * (1 - var(--p))); }
+.c5-name { letter-spacing: calc(0.02em + var(--p) * 0.45em); opacity: calc(1 - var(--p) * 0.55); }
+.c5-fig { transform: translateY(calc(var(--p) * 38vh)) rotate(calc(var(--p) * -9deg)); transform-origin: 50% 30%; }
+.c5-sub { opacity: calc(1 - var(--p) * 1.4); }
+
+@media (max-width: 900px) {
+  .c5-track { height: auto; }
+  .c5-pin { position: relative; }
+  .c5-fig { transform: none; }
+}
+/* With motion off nothing plays, so don't hold the reader in a pinned hero. */
+html[data-motion="off"] .c5-track { height: auto; }
+html[data-motion="off"] .c5-pin { position: relative; }
