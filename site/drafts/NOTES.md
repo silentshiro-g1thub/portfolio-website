@@ -235,4 +235,24 @@ treatments in the daylight look. Every project opens its case study.
 | 9D | Lag behind | Two rows under the slash, opposite ways |
 | 9E | Ride with each chapter | Small capitals under the note |
 
-- Round 9: (waiting)
+- Round 9: picked **9D**. Email set to kennzxtian@gmail.com. The email vanished on hover: on
+  the red slash (contact section in view) hover turned the text red too. Now it stays cream there,
+  turns red only off the slash, and underlines either way.
+
+## Round 10: paper around the chapters
+
+Torn pieces cut from the Unsplash photo r4/paper-black-torn.webp with _tools/scraps.mjs (credits
+in img/paper/CREDITS.md); scraps textured with r4/paper-white.webp and clipped to a torn outline.
+Language percentages from GitHub's count (this portfolio measured locally).
+
+| Draft | Fill |
+|---|---|
+| 10A. Scraps | Text on torn crumpled-paper scraps; photos taped with torn slivers |
+| 10B. Notes | 10A + repository and language bar above each chapter + sliver below |
+| 10C. Collage | 10A + crumpled-paper wall + torn pieces drifting at half speed |
+| 10D. Torn frame | Black torn paper top and bottom + repository notes + tape |
+| 10E. Quiet | Repository notes + slivers only |
+
+Also fixed: on phones, odd chapters showed photo, text, numeral instead of numeral, text, photo.
+
+- Round 10: (waiting)

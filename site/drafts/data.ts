@@ -6,6 +6,15 @@ export { github, profile, projects, stack };
 /** The name shown across the drafts (the GitHub display name). */
 export const owner = 'K-balite';
 
+/** Each repository's languages, in percent, as GitHub counts them (this portfolio: measured locally). */
+export const languages: Record<string, [string, number][]> = {
+  crewsignal: [['TypeScript', 90.2], ['Rust', 6.1], ['CSS', 2.2], ['JavaScript', 1.5]],
+  apruba: [['PL/pgSQL', 69.6], ['JavaScript', 20.1], ['CSS', 8.6], ['Shell', 1.4], ['HTML', 0.3]],
+  oathbound: [['C', 77.7], ['GDScript', 19.4], ['C++', 1.5], ['GDShader', 1.3], ['Objective-C', 0.2]],
+  portfolio: [['TypeScript', 56.4], ['CSS', 38.8], ['HTML', 4.8]],
+  'cpu-scheduler': [['Java', 100]],
+};
+
 /** Where the contact links go. */
 export const email = 'kennzxtian@gmail.com';
 

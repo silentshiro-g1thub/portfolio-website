@@ -1,17 +1,17 @@
 import { stack } from '../data';
 import { DawnPage } from '../r7/Page';
-import { ChapterFlight, type Numerals } from './ChapterFlight';
+import { ChapterFlight, type Fill, type Numerals } from './ChapterFlight';
 import { Marquee } from './Marquee';
 
 export type Placement = 'left' | 'left2' | 'right' | 'rightv' | 'foot';
 
 /** 7C with your GitHub projects, 8C + 8D chapters and the stack marquee in the hero's open space. */
-export function Round9({ numerals, marquee }: { numerals: Numerals; marquee: Placement }) {
+export function Round9({ numerals, marquee, fill }: { numerals: Numerals; marquee: Placement; fill?: Fill }) {
   const half = Math.ceil(stack.length / 2);
   return (
     <DawnPage
       opts={{ counter: 'center', feather: 'drift', band: 'wide', exit: 'split' }}
-      work={() => <ChapterFlight numerals={numerals} />}
+      work={() => <ChapterFlight numerals={numerals} fill={fill} />}
       heroExtra={
         marquee === 'left2' ? (
           <>

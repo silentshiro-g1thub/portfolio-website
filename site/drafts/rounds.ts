@@ -13,6 +13,17 @@ export interface Round {
 
 export const rounds: Round[] = [
   {
+    n: 10,
+    brief: 'You picked 9D. Your email is now kennzxtian@gmail.com, and hovering it no longer hides it (it used to turn red on top of the red slash). Five ways to fill the space around the chapters with paper, all cut from photographs of real torn and crumpled paper.',
+    drafts: [
+      { id: 'r10-a', title: '10A. Scraps', idea: 'Each chapter’s text sits on a torn scrap of crumpled paper; a torn sliver tapes each photo down.', bold: 'Paper under the words.' },
+      { id: 'r10-b', title: '10B. Notes', idea: 'As 10A, plus a note above each chapter (the repository and its languages, as GitHub counts them) and a torn sliver below.', bold: 'Fills both empty bands with real information.' },
+      { id: 'r10-c', title: '10C. Collage', idea: 'As 10A, on a crumpled-paper wall, with torn pieces drifting above and below at half speed.', bold: 'The scrap-paper background.' },
+      { id: 'r10-d', title: '10D. Torn frame', idea: 'Black torn paper closes in from the top and bottom; the repository notes sit in the cream between.', bold: 'The dark posters from round 3, returning.' },
+      { id: 'r10-e', title: '10E. Quiet', idea: 'No scraps: only the repository notes above and a torn sliver under each chapter.', bold: 'The lightest touch.' },
+    ],
+  },
+  {
     n: 9,
     brief: 'You asked to combine 8C and 8D, fill the site from your GitHub, and add a scrolling strip of your tech stack. The chapters now travel sideways as you scroll, each with its red numeral, summary and stack. The projects, name, bio and case studies come from github.com/silentshiro-g1thub. The strip (a marquee) sits in the hero’s open space; each draft tries a different spot.',
     drafts: [

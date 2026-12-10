@@ -1,0 +1,62 @@
+/* Round 10: paper around the chapters. The pieces are cut from photographs (img/paper/CREDITS.md). */
+.w9-fig { position: relative; display: block; }
+.w9-ch { position: relative; }
+
+/* Scrap: the text sits on a torn piece of crumpled paper. The shadow sits on the wrapper so the
+   clip-path doesn't cut it off. */
+.w9--scrap .w9-text { position: relative; isolation: isolate; }
+.w9-scrap { position: absolute; inset: -34px -44px -38px -40px; z-index: -1; filter: drop-shadow(0 10px 16px rgba(60, 40, 10, 0.22)); transform: rotate(-1.2deg); pointer-events: none; }
+.w9-ch:nth-child(odd) .w9-scrap { transform: rotate(1deg); }
+.w9-scrap > span { position: absolute; inset: 0; background: #f8f1e2 url("/img/r4/paper-white.webp") center / cover; background-blend-mode: multiply; }
+
+/* Tape: a torn white sliver across the top of the photo. */
+.w9-tape { position: absolute; z-index: 2; left: 27%; top: 10%; width: 46%; transform: rotate(-7deg); pointer-events: none;
+  filter: sepia(0.25) drop-shadow(0 2px 3px rgba(60, 40, 10, 0.3)); opacity: 0.95; }
+.w9-ch:nth-child(odd) .w9-tape { transform: rotate(6deg); left: 26%; }
+
+/* Note: the repository and its languages. */
+.w9-note { display: flex; flex-direction: column; gap: 7px; width: min(440px, 100%); }
+.w9-repo { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w9-repo::before { content: "github.com/"; color: var(--text-muted); }
+.w9-bar { display: flex; gap: 2px; height: 5px; }
+.w9-bar > span { flex-basis: 0; min-width: 2px; }
+.w9-bar-0 { background: var(--signal); } .w9-bar-1 { background: var(--text); } .w9-bar-2 { background: #7a6440; } .w9-bar-3 { background: #b8a47c; }
+.w9-legend { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+
+/* Sliver under each chapter. */
+.w9-sliver { display: block; pointer-events: none; filter: sepia(0.2) drop-shadow(0 2px 3px rgba(60, 40, 10, 0.25)); }
+
+/* Pinned: note above, sliver below, in the empty bands. */
+.w9.is-pinned .w9-note { position: absolute; left: calc(var(--space-12) + 30%); bottom: calc(100% + clamp(18px, 3vh, 34px)); }
+.w9.is-pinned .w9-sliver { position: absolute; left: 22%; width: 44%; top: calc(100% + clamp(16px, 3vh, 30px)); transform: rotate(-1.5deg); }
+.w9.is-pinned .w9-ch:nth-child(odd) .w9-sliver { left: 40%; transform: rotate(1.5deg); }
+.w9.is-pinned.w9--note .w9-link { height: 60vh; }
+.w9.is-pinned.w9--note .w9-img { height: 56vh; }
+/* Stacked: in the flow. */
+.w9:not(.is-pinned) .w9-note { padding-top: var(--space-8); }
+.w9:not(.is-pinned) .w9-sliver { width: 50%; margin: 0 0 var(--space-6) 20%; transform: rotate(-1.5deg); }
+
+/* Drift: torn pieces in the bands above and below, moving at half speed (transform set in JS). */
+.w9-drift { position: absolute; inset: 0; z-index: 0; pointer-events: none; will-change: transform; }
+.w9-drift > img { position: absolute; filter: sepia(0.25) drop-shadow(0 3px 4px rgba(60, 40, 10, 0.22)); opacity: 0.92; }
+.w9--drift .w9-head, .w9--drift .w9-body, .w9--drift .w9-line { position: relative; z-index: 1; }
+.w9:not(.is-pinned) .w9-drift { display: none; }
+
+/* Frame: black torn paper closing in from the top and the bottom. */
+.w9-frame { position: absolute; left: -4vw; width: 108vw; max-width: none; z-index: 0; pointer-events: none; }
+.w9-frame--top { bottom: calc(100% - clamp(84px, 10.5vh, 100px)); }
+.w9-frame--bottom { top: calc(100% - clamp(70px, 9vh, 84px)); transform: rotate(180deg); }
+.w9--frame .w9-head, .w9--frame .w9-body, .w9--frame .w9-line { position: relative; z-index: 1; }
+.w9--frame.is-pinned .w9-head { color: #c9b48a; border-color: rgba(201, 180, 138, 0.4); }
+.w9--frame.is-pinned .w9-line { background: rgba(201, 180, 138, 0.3); }
+.w9:not(.is-pinned) .w9-frame { display: none; }
+
+/* Wall: crumpled paper behind the whole section. */
+.w9--wall .w9-stage { position: relative; }
+.w9--wall .w9-stage::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url("/img/r4/paper-white.webp") center / cover; mix-blend-mode: multiply; opacity: 0.6; }
+.w9--wall .w9-head, .w9--wall .w9-body, .w9--wall .w9-line { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  .w9-scrap { inset: -18px -14px -20px -14px; }
+  .w9:not(.is-pinned) .w9-sliver { width: 70%; margin-left: 10%; }
+}
