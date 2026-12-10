@@ -12,7 +12,7 @@ npm run build:drafts # the same plus every draft round
 npm run build        # library -> dist/, then the site
 ```
 
-The homepage is `site/main.tsx` (Final A from the draft rounds). Content: projects and profile in
+The homepage is `site/main.tsx` (10D from the draft rounds, with the project screenshots). Content: projects and profile in
 `site/content.ts`, case notes, languages, email and résumé path in `site/drafts/data.ts`, screenshots
 in `site/public/img/projects/`, the résumé in `site/public/resume/`.
 

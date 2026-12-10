@@ -5,9 +5,9 @@ import './drafts/shared.css';
 import { Round9 } from './drafts/r9/Page';
 import { ResumeButton } from './drafts/final/ResumeButton';
 import './drafts/r10/paper.css';
-import './drafts/final/combine.css';
 
-// The homepage is Final A (the drafts are in site/drafts; open /drafts/ while running `npm run dev`).
+// The homepage is 10D (torn black frame, repository notes, taped photos) with the real project
+// screenshots. The drafts are in site/drafts; open /drafts/ while running `npm run dev`.
 // Motion starts from the visitor's own reduced-motion setting; the switch in the corner overrides it
 // and the choice is remembered in this browser.
 const KEY = 'motion';
@@ -31,7 +31,7 @@ createRoot(document.getElementById('root')!).render(
     <Round9
       numerals="parallax"
       marquee="left2"
-      fill={{ scrap: true, tape: true, note: true, sliver: true, drift: true, wall: true, frame: true }}
+      fill={{ frame: true, note: true, tape: true }}
       extra={<ResumeButton />}
     />
     <MotionToggle />
