@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { cases, languages, projects } from '../data';
-import { img, Photo, projectPhoto } from '../mood/kit';
+import { img, Photo, projectPhoto, projectShot } from '../mood/kit';
 import './chapters.css';
 
 const motionOff = () => document.documentElement.dataset.motion === 'off';
@@ -26,7 +26,7 @@ export interface Fill {
 }
 
 /** A torn outline for clip-path: small irregular bites along every edge, the same every time for a seed. */
-function torn(seed: number) {
+export function torn(seed: number) {
   let s = seed * 7919;
   const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
   const p: string[] = [];
@@ -127,7 +127,7 @@ export function ChapterFlight({ numerals, fill = {} }: { numerals: Numerals; fil
         {fill.drift && (
           <div className="w9-drift" ref={drift} aria-hidden="true">
             {DRIFT.map(([f, left, band, w, rot], i) => (
-              <img key={i} src={img(`paper/${f}`)} alt="" style={{ left: `${left}vw`, width: `${w}vw`, rotate: `${rot}deg`, [band === 't' ? 'top' : 'bottom']: `${band === 't' ? 9 + (i % 3) * 2 : 7 + (i % 2) * 3}%` }} />
+              <img key={i} className={band === 't' ? 'is-t' : 'is-b'} src={img(`paper/${f}`)} alt="" style={{ left: `${left}vw`, width: `${w}vw`, rotate: `${rot}deg`, [band === 't' ? 'top' : 'bottom']: `${band === 't' ? 9 + (i % 3) * 2 : 7 + (i % 2) * 3}%` }} />
             ))}
           </div>
         )}
@@ -168,7 +168,9 @@ export function ChapterFlight({ numerals, fill = {} }: { numerals: Numerals; fil
                       <span className="w9-go">Read the case study</span>
                     </span>
                     <span className="w9-fig">
-                      <span className="w9-img"><Photo name={projectPhoto[p.id]} /></span>
+                      {projectShot[p.id]
+                        ? <span className="w9-img is-shot"><img src={img(projectShot[p.id])} alt={`${p.title}, screenshot`} loading="lazy" decoding="async" /></span>
+                        : <span className="w9-img"><Photo name={projectPhoto[p.id]} /></span>}
                       {fill.tape && <img className="w9-tape" src={img('paper/strip-2')} alt="" />}
                     </span>
                   </a>

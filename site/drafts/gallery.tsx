@@ -26,7 +26,7 @@ function Gallery() {
       </header>
       {[...rounds].sort((a, b) => b.n - a.n).map((r) => (
         <section key={r.n} className="g-round" aria-labelledby={`round-${r.n}`}>
-          <h2 id={`round-${r.n}`} className="g-round-title">Round {r.n} of 10</h2>
+          <h2 id={`round-${r.n}`} className="g-round-title">{r.n > 10 ? 'Final round' : `Round ${r.n} of 10`}</h2>
           <p className="g-brief">{r.brief}</p>
           <ul className="g-grid">
             {r.drafts.map((d) => (

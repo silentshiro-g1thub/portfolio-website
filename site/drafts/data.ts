@@ -15,6 +15,9 @@ export const languages: Record<string, [string, number][]> = {
   'cpu-scheduler': [['Java', 100]],
 };
 
+/** The résumé PDF (site/public/resume). */
+export const resume = '/resume/Kennz_Balite_Resume.pdf';
+
 /** Where the contact links go. */
 export const email = 'kennzxtian@gmail.com';
 

@@ -28,3 +28,6 @@ html[data-motion="off"] .cs-sheet { transition: none; transform: none; }
 .cs-repo { font: 600 14px/1 var(--font-sans); color: var(--on-signal); background: var(--signal); padding: 12px 18px; display: inline-block; text-decoration: none; }
 .cs-repo:hover { filter: brightness(1.15); }
 .cs-repo:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+/* Real screenshots in the case study: whole and untinted. */
+.cs-img.is-shot { background: #f8f1e2 url("/img/r4/paper-white.webp") center / cover; background-blend-mode: multiply; }
+.cs-img.is-shot img { inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); object-fit: contain; filter: none; }

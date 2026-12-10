@@ -13,6 +13,15 @@ export interface Round {
 
 export const rounds: Round[] = [
   {
+    n: 11,
+    brief: 'You liked 10B, 10C and 10D, and asked for your résumé in the hero. The résumé is a torn paper scrap in the space you marked under the note; it opens your PDF in a new tab (also linked in About, now with your degree). Three ways to put the three paper treatments together.',
+    drafts: [
+      { id: 'final-a', title: 'Final A. All three', idea: '10B + 10C + 10D: repository notes, scraps and slivers, the crumpled-paper wall with drifting pieces, and the black torn frame.', bold: 'Everything you picked.' },
+      { id: 'final-b', title: 'Final B. Notes in a torn frame', idea: '10B + 10D: notes, scraps and slivers inside the black torn frame, on plain cream.', bold: 'The frame without the busy wall.' },
+      { id: 'final-c', title: 'Final C. Notes on a collage wall', idea: '10B + 10C: notes, scraps and slivers on the crumpled wall with drifting pieces, no frame.', bold: 'The lightest of the three.' },
+    ],
+  },
+  {
     n: 10,
     brief: 'You picked 9D. Your email is now kennzxtian@gmail.com, and hovering it no longer hides it (it used to turn red on top of the red slash). Five ways to fill the space around the chapters with paper, all cut from photographs of real torn and crumpled paper.',
     drafts: [

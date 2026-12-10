@@ -1,0 +1,5 @@
+/* Final round: 10B + 10C + 10D together. Where two fills would land on the same spot, one gives way. */
+/* The notes sit above the chapters, so the drifting pieces keep to the band below. */
+.w9--note .w9-drift .is-t { display: none; }
+/* With the black frame below, the drifting pieces sit on the black like torn paper on a poster. */
+.w9--frame .w9-drift .is-b { filter: sepia(0.15) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)); opacity: 1; }

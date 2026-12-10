@@ -255,4 +255,25 @@ Language percentages from GitHub's count (this portfolio measured locally).
 
 Also fixed: on phones, odd chapters showed photo, text, numeral instead of numeral, text, photo.
 
-- Round 10: (waiting)
+- Round 10: you liked **10B, 10C and 10D**, and asked for a résumé button in the hero.
+
+## Final round
+
+- **Résumé**: site/public/resume/Kennz_Balite_Resume.pdf (your file). Hero button: final/ResumeButton.tsx,
+  a torn crumpled-paper scrap with tape, right column under the note (where you marked it); opens
+  the PDF in a new tab. About now lists "Studying: BS Computer Science, Quezon City University" and
+  links the PDF.
+- Note: the résumé lists a different email from the site (the site uses kennzxtian@gmail.com).
+
+| Draft | Paper |
+|---|---|
+| Final A | 10B + 10C + 10D: notes, scraps, slivers, wall, drift, frame |
+| Final B | 10B + 10D: notes, scraps, slivers, frame |
+| Final C | 10B + 10C: notes, scraps, slivers, wall, drift |
+
+Where two fills meet (final/combine.css): with notes above, the drifting pieces keep to the band
+below; with the frame, those pieces sit on the black.
+
+- Final: picked **Final A**. It is now the homepage (site/main.tsx), with real screenshots for
+  CrewSignal, ApruBa and this portfolio (site/public/img/projects, shown untinted as taped prints),
+  an Animations switch (starts from the system setting, remembered per browser), and Vercel config.

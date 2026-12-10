@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { SpecTable } from '../../../src';
-import { email, github, owner } from '../data';
+import { email, github, owner, resume } from '../data';
 import { CreditRule, Sparkles } from './kit';
 
 export interface MoodLowerProps {
@@ -30,7 +30,8 @@ export function MoodLower({ index, workClassName, statementClassName, mailClassN
             { label: 'Based', value: 'Philippines' },
             { label: 'Now', value: 'AI-native engineer' },
             { label: 'GitHub', value: <a href={github} target="_blank" rel="noreferrer">@silentshiro-g1thub</a> },
-            { label: 'Résumé', value: <a href={`mailto:${email}?subject=R%C3%A9sum%C3%A9%20request`}>On request</a> },
+            { label: 'Studying', value: 'BS Computer Science, Quezon City University' },
+            { label: 'Résumé', value: <a href={resume} target="_blank" rel="noreferrer">PDF, 1 page</a> },
           ]}
         />
       </section>

@@ -10,6 +10,13 @@ import type { CSSProperties, ReactNode } from 'react';
 /** Photo path: a bare name is in /img/r4; 'aura/name' is in /img/aura. */
 export const img = (name: string) => `/img/${name.includes('/') ? name : `r4/${name}`}.webp`;
 
+/** Real screenshots of the projects (site/public/img/projects). These replace the stand-in photographs. */
+export const projectShot: Record<string, string> = {
+  crewsignal: 'projects/crewsignal',
+  apruba: 'projects/apruba',
+  portfolio: 'projects/portfolio',
+};
+
 /** Which photograph stands in for each project until real project images exist. */
 export const projectPhoto: Record<string, string> = {
   crewsignal: 'aura/angel-dark-sky',

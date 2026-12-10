@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { SpecTable } from '../../../src';
 import { cases, featured, projects } from '../data';
-import { Photo, projectPhoto } from '../mood/kit';
+import { img, Photo, projectPhoto, projectShot } from '../mood/kit';
 import './case.css';
 
 const motionOff = () => document.documentElement.dataset.motion === 'off';
@@ -87,7 +87,9 @@ export function useCaseStudy(): { onClickCapture: (e: MouseEvent) => void; overl
                 Next project: {next.title}
               </button>
             </div>
-            <div className="cs-img"><Photo name={projectPhoto[p.id]} alt={`${p.title}, placeholder image`} /></div>
+            {projectShot[p.id]
+              ? <div className="cs-img is-shot"><img src={img(projectShot[p.id])} alt={`${p.title}, screenshot`} /></div>
+              : <div className="cs-img"><Photo name={projectPhoto[p.id]} alt={`${p.title}, placeholder image`} /></div>}
           </div>
         </div>
       )}

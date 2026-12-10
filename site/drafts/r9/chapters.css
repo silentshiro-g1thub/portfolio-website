@@ -67,3 +67,14 @@
 }
 
 html[data-motion="off"] .w9 * , html[data-motion="off"] .w9 *::after { transition: none !important; }
+
+/* Real screenshots: shown whole and untinted, as a print mounted on crumpled paper. */
+.w9-img.is-shot { -webkit-mask-image: none; mask-image: none; padding: 14px; background: #f8f1e2 url("/img/r4/paper-white.webp") center / cover; background-blend-mode: multiply;
+  box-shadow: 0 14px 28px -12px rgba(60, 40, 10, 0.45); transform: rotate(1.2deg); }
+.w9-ch:nth-child(odd) .w9-img.is-shot { transform: rotate(-1deg); }
+.w9-img.is-shot img { display: block; width: 100%; height: 100%; object-fit: contain; filter: none; scale: 1; }
+/* Give real screenshots more room, and let the print take the image's own shape. */
+.w9.is-pinned .w9-link:has(.is-shot) { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.1fr) minmax(0, 1.18fr); }
+.w9 .w9-ch .w9-fig .w9-img.is-shot { height: auto; max-height: 62vh; }
+.w9-img.is-shot img { height: auto; max-height: calc(62vh - 28px); }
+.w9-fig:has(.is-shot) .w9-tape { top: -14px; }
